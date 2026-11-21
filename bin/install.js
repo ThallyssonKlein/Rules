@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PREFIX = 'rules-';
 const DEFAULT_DEST = '.claude/rules';
+const DEFAULT_PATTERNS_DEST = '.claude/patterns';
+const PATTERNS_DIR = 'design-patterns';
+const PATTERNS_ENTRYPOINT = 'design-patterns/overview.md';
 
 const listPacks = () =>
   readdirSync(ROOT).filter(
@@ -18,11 +21,20 @@ const listFiles = (dir, base = dir) =>
     return statSync(full).isDirectory() ? listFiles(full, base) : [full.slice(base.length + 1)];
   });
 
+const isLazyPattern = (file) =>
+  file.startsWith(`${PATTERNS_DIR}/`) && file !== PATTERNS_ENTRYPOINT;
+
+const resolveTarget = (file, rulesTarget, patternsTarget) =>
+  isLazyPattern(file)
+    ? join(patternsTarget, file.slice(PATTERNS_DIR.length + 1))
+    : join(rulesTarget, file);
+
 const parseArgs = (argv) => {
-  const args = { positional: [], dest: DEFAULT_DEST, force: false };
+  const args = { positional: [], dest: DEFAULT_DEST, patternsDest: DEFAULT_PATTERNS_DEST, force: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--force') args.force = true;
     else if (argv[i] === '--dest') args.dest = argv[++i];
+    else if (argv[i] === '--patterns-dest') args.patternsDest = argv[++i];
     else args.positional.push(argv[i]);
   }
   return args;
@@ -34,8 +46,9 @@ const usage = () => {
   rules install <pacote> [opções]     Copia as regras para o projeto atual
 
 Opções:
-  --dest <dir>   Diretório de destino (padrão: ${DEFAULT_DEST})
-  --force        Sobrescreve arquivos existentes`);
+  --dest <dir>            Diretório de destino das regras (padrão: ${DEFAULT_DEST})
+  --patterns-dest <dir>   Destino dos design patterns, lidos sob demanda (padrão: ${DEFAULT_PATTERNS_DEST})
+  --force                 Sobrescreve arquivos existentes`);
 };
 
 const list = () => {
@@ -43,7 +56,7 @@ const list = () => {
   listPacks().forEach((name) => console.log(`  ${name.slice(PREFIX.length)}`));
 };
 
-const install = ({ positional, dest, force }) => {
+const install = ({ positional, dest, patternsDest, force }) => {
   const input = positional[1];
   if (!input) {
     usage();
@@ -58,11 +71,12 @@ const install = ({ positional, dest, force }) => {
 
   const source = join(ROOT, pack);
   const target = resolve(process.cwd(), dest);
+  const patternsTarget = resolve(process.cwd(), patternsDest);
   let copied = 0;
   let skipped = 0;
 
   for (const file of listFiles(source)) {
-    const to = join(target, file);
+    const to = resolveTarget(file, target, patternsTarget);
     if (existsSync(to) && !force) {
       skipped++;
       continue;
@@ -72,7 +86,7 @@ const install = ({ positional, dest, force }) => {
     copied++;
   }
 
-  console.log(`${copied} arquivo(s) copiado(s) para ${dest}`);
+  console.log(`${copied} arquivo(s) copiado(s) para ${dest} (design patterns em ${patternsDest})`);
   if (skipped) console.log(`${skipped} já existia(m) e foi(ram) ignorado(s). Use --force para sobrescrever.`);
 };
 

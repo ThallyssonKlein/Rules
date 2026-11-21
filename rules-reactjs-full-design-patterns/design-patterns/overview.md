@@ -11,7 +11,7 @@ Design patterns are tools, not goals. Apply one only to solve a concrete, presen
    Functions, closures, props, hooks, context, union types, `Iterable`, options objects and dependency injection replace many classic patterns: Strategy → function or prop, Observer → state/context/`useSyncExternalStore`, Composite → `children`, Decorator → custom hook or wrapper component, Iterator → generator or array methods, Visitor → discriminated union + `switch`, State → `useReducer` + union, Singleton → instance created once at app startup and provided via context, Builder → options object, Template Method → composition.
 
 3. **Check both lists before choosing.**
-   Each file in this folder has a **When to Use** and a **When NOT to Use** section. Both must be consulted.
+   Each pattern has its own file in `.claude/patterns/` (e.g. `.claude/patterns/strategy.md`), which is **not** loaded automatically. Before choosing a pattern, read that file on demand (only the ones you are considering). Each has a **When to Use** and a **When NOT to Use** section. Both must be consulted.
 
 4. **Start with Factory Method / plain functions and evolve.**
    Move to Abstract Factory, Prototype or Builder only when more flexibility is proven necessary.
