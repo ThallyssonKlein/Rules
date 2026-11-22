@@ -1,6 +1,6 @@
 {
   "name": "@thallyssonklein/rules",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "type": "module",
   "description": "Instala regras de código (Java, Kotlin mobile, Go, TypeScript, React, React Native) em projetos para uso com o Claude Code",
   "bin": {
@@ -21,7 +21,7 @@
     "rules-reactjs-base-design-patterns",
     "rules-reactjs-full",
     "rules-reactjs-full-design-patterns",
-    "rules-typescript",
+    "rules-typescript-hexagonal",
     "rules-typescript-design-patterns",
     "rules-typescript-no-hexagonal"
   ],
