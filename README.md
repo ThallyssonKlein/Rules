@@ -97,4 +97,4 @@ cp -r Rules/rules-golang/* meu-projeto/.claude/rules/
 
 ## Licença
 
-MIT
+[MIT](LICENSE)
