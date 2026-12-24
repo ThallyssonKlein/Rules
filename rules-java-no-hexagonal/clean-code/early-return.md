@@ -1,3 +1,7 @@
+---
+description: "Use when writing Java conditionals: guard clauses, nested if/else, flattening the happy path."
+---
+
 # Early Return Rule
 
 Exit a method as soon as preconditions fail. Never wrap the happy path in a conditional block.

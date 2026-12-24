@@ -1,3 +1,7 @@
+---
+description: "Use when naming or renaming React classes, functions, variables or files."
+---
+
 # Meaningful Names Rule
 
 Every identifier — variable, function, component, hook, type — must reveal its purpose without requiring a comment.

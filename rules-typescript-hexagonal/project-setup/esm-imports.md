@@ -1,3 +1,7 @@
+---
+description: "Use when adding or changing imports or exports in TypeScript files, or fixing a circular dependency."
+---
+
 # ESM Imports Rule
 
 Always use ES module syntax (`import` / `export`). Never use CommonJS (`require` / `module.exports`).

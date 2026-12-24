@@ -1,3 +1,7 @@
+---
+description: "Use when building the legacy Java project, adding or upgrading a dependency, or editing build files."
+---
+
 # Build Tool Rule
 
 This is a **multi-module Eclipse workspace built with Ant**, targeting **Java 8** on a classic Java EE (EJB 2.x/3.x) application server. There is no Maven, no Gradle, and no wrapper script. Never introduce one.

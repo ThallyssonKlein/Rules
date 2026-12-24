@@ -1,3 +1,7 @@
+---
+description: "Use when writing Java tests with mocks: where to declare and configure them (inside the test)."
+---
+
 # Mock Locality Rule
 
 All mock setup — values, return values, and subject instantiation — must live **inside the test method** where they are used. Never hoist mocks into fields, `@BeforeEach`, `@BeforeAll`, or `@Mock` / `@InjectMocks` annotations.

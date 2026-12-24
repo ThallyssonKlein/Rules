@@ -1,6 +1,6 @@
 ---
+description: "Use after editing Java source or test files, before declaring the task done: checks that must pass."
 name: Verify After Edit Rule
-description: After modifying any file under src/main or src/test, always run format, the affected tests, and the full build — fix all failures before finishing.
 type: feedback
 ---
 

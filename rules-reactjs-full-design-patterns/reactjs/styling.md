@@ -1,3 +1,7 @@
+---
+description: "Use when styling React components: CSS, design tokens, dark mode, responsive layout."
+---
+
 # Styling Rule
 
 ## Hard Rules
@@ -12,7 +16,7 @@
    // ❌ Wrong
    <div style={{ padding: 16, background: '#fff', borderRadius: 8 }} />
    ```
-3. **All colors, spacing, radii, shadows, and typography come from design tokens** (CSS custom properties or the Tailwind theme). No hex colors or raw pixel values in components (see `no-magic-numbers.md`).
+3. **All colors, spacing, radii, shadows, and typography come from design tokens** (CSS custom properties or the Tailwind theme). No hex colors or raw pixel values in components (see the `rule-no-magic-numbers` skill).
 4. **Support light and dark mode** with semantic tokens (`--color-surface`, `--color-text-primary`), never hard-coded color names in components. Respect `prefers-color-scheme`.
 5. **Responsive by default, mobile-first.** Use fluid layout (flex/grid, `clamp`, `minmax`) and a small, shared set of breakpoints. No fixed widths on containers.
 6. **Use relative units for text and spacing (`rem`).** Never disable browser zoom or font-size preferences.

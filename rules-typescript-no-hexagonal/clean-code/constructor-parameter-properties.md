@@ -1,6 +1,6 @@
 ---
+description: "Use when a TypeScript class has a constructor or property declarations."
 name: Constructor Parameter Properties Rule
-description: Never declare class properties at the top of the class when they can be declared inline in the constructor using TypeScript parameter property shorthand.
 type: feedback
 ---
 

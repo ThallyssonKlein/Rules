@@ -1,3 +1,7 @@
+---
+description: "Use when creating or splitting React Native components, hooks or modules: responsibility, composition, layers."
+---
+
 # Components, Hooks and Modules Rule
 
 A unit (component, hook, module) must have one reason to change. A system is healthy when each unit is cohesive, minimal, and expressive.

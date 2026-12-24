@@ -1,3 +1,7 @@
+---
+description: "Use when Java code uses threads, async work, executors or shared mutable state."
+---
+
 # Concurrency Rule
 
 Use the modern `java.util.concurrent` toolbox for asynchronous work. Never manage raw threads, and never block without a bound.

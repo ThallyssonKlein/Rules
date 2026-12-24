@@ -1,6 +1,6 @@
 # Rules
 
-Regras de código (Java, Kotlin mobile, Go, TypeScript, React e React Native) para usar com o [Claude Code](https://claude.com/claude-code). Um CLI copia o pacote escolhido para dentro do seu projeto.
+Regras de código (Java, Kotlin mobile, Go, TypeScript, React e React Native) para usar com o [Claude Code](https://claude.com/claude-code). Um CLI instala o pacote escolhido no seu projeto como [skills](https://code.claude.com/docs/en/skills), que o Claude Code carrega pela descrição, só quando precisa.
 
 ## Requisitos
 
@@ -41,26 +41,37 @@ O prefixo `rules-` do nome do pacote é opcional (`typescript-hexagonal` e `rule
 
 | Conteúdo | Destino padrão |
 | --- | --- |
-| Regras do pacote | `.claude/rules/` |
-| Design patterns (lidos sob demanda), exceto o `overview.md` | `.claude/patterns/` |
+| Cada regra do pacote | `.claude/skills/rule-<nome>/SKILL.md` |
+| `design-patterns/overview.md` | `.claude/skills/rule-design-patterns/SKILL.md` |
+| Demais design patterns | `.claude/patterns/` |
 
-O `design-patterns/overview.md` fica junto das regras em `.claude/rules/`. Os demais arquivos de patterns vão para `.claude/patterns/` e são consultados pelo Claude apenas quando necessário.
+No início da sessão, só o nome e a descrição de cada skill entram no contexto. O texto da regra é carregado quando o Claude julga que a descrição bate com a tarefa. Os arquivos de patterns são lidos apenas quando a skill de design patterns manda.
+
+Como a escolha é do Claude, uma regra pode não ser carregada quando deveria. Se alguma precisar valer sempre (a de verificação após editar, por exemplo), cite-a no `CLAUDE.md` do projeto.
+
+As descrições de todas as skills dividem um espaço limitado do contexto. Se você tiver muitas skills instaladas, o Claude Code pode omitir algumas descrições; nesse caso, aumente `skillListingBudgetFraction` no `settings.json` (por exemplo, `0.02`).
 
 Arquivos que já existem no destino **não são sobrescritos**, a menos que você use `--force`.
+
+### Vindo da versão 0.8.0 ou anterior
+
+Essas versões copiavam as regras para `.claude/rules/`, que é carregada inteira em toda sessão. Depois de instalar de novo, apague de lá os arquivos que o instalador listar.
 
 ## Opções
 
 | Opção | Descrição | Padrão |
 | --- | --- | --- |
-| `--dest <dir>` | Diretório de destino das regras | `.claude/rules` |
+| `--dest <dir>` | Diretório de destino das skills | `.claude/skills` |
 | `--patterns-dest <dir>` | Diretório de destino dos design patterns | `.claude/patterns` |
 | `--force` | Sobrescreve arquivos existentes | desligado |
 
 Exemplo com opções:
 
 ```bash
-npx @thallyssonklein/rules install react-native-full --dest .claude/rules --force
+npx @thallyssonklein/rules install react-native-full --force
 ```
+
+A skill de design patterns aponta para `.claude/patterns/`. Se mudar `--patterns-dest`, ajuste o caminho nela.
 
 ## Pacotes disponíveis
 
@@ -86,14 +97,17 @@ npx @thallyssonklein/rules install react-native-full --dest .claude/rules --forc
 
 A lista sempre atualizada está em `rules list`.
 
-## Instalação manual
+## Instalação a partir do clone
 
-Também é possível clonar o repositório e copiar a pasta de um pacote para `.claude/rules/` do seu projeto:
+Para instalar sem o npm, rode o instalador de dentro do seu projeto:
 
 ```bash
 git clone https://github.com/thallyssonklein/Rules.git
-cp -r Rules/rules-golang/* meu-projeto/.claude/rules/
+cd meu-projeto
+node ../Rules/bin/install.js install golang
 ```
+
+Copiar a pasta de um pacote direto para `.claude/` não gera as skills.
 
 ## Licença
 

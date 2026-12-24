@@ -1,3 +1,7 @@
+---
+description: "Use when managing React state or fetching remote data: cache, URL state, loading states."
+---
+
 # State and Data Fetching Rule
 
 ## Hard Rules
@@ -10,8 +14,8 @@
 6. **Use query keys from a single factory** per feature and invalidate precisely; never invalidate the whole cache by default.
 7. **Use optimistic updates only with rollback on failure.**
 8. **Cancel or ignore stale requests** when inputs change or the component unmounts (`AbortSignal` supported by the fetch layer).
-9. **Persist only what must survive reloads,** version the persisted shape, and handle migration or corrupted data gracefully. Never store tokens or secrets in `localStorage` (see `security.md`).
-10. **Forms:** see `forms.md`.
+9. **Persist only what must survive reloads,** version the persisted shape, and handle migration or corrupted data gracefully. Never store tokens or secrets in `localStorage` (see the `rule-security` skill).
+10. **Forms:** see the `rule-forms` skill.
 
 ## Why
 

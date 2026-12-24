@@ -1,6 +1,6 @@
 ---
+description: "Use when writing, changing or fixing Java unit tests."
 name: Unit Test Rule
-description: Isolate the subject under test; mock all dependencies; use builder methods for repeated mock shapes.
 type: feedback
 ---
 

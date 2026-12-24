@@ -1,3 +1,7 @@
+---
+description: "Use when creating or editing a React Native component: props, keys, Text, rendering."
+---
+
 # Components Rule
 
 ## Hard Rules

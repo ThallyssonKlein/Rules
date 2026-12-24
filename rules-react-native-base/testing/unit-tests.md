@@ -1,6 +1,6 @@
 ---
+description: "Use when writing, changing or fixing React Native unit tests."
 name: Unit Test Rule
-description: Test behavior through the user's eyes with React Native Testing Library; mock native modules and network; use builders for repeated shapes.
 type: feedback
 ---
 

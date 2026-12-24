@@ -1,3 +1,7 @@
+---
+description: "Use when React Native code has numeric or string literals, constants, status codes or enums."
+---
+
 # No Magic Numbers Rule
 
 Every numeric or string literal that carries domain or design meaning must be extracted to a named constant or design token.

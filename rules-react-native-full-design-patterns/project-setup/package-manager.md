@@ -1,3 +1,7 @@
+---
+description: "Use before running any install, add, remove or script command in a React Native project."
+---
+
 # Package Manager Rule
 
 Always use **npm** as the package manager. Never use `yarn`, `pnpm`, `bun`, or any other alternative. (React Native tooling such as `npx react-native` and `npx expo` is still invoked through `npx`.)

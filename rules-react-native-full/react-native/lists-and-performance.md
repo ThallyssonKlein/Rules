@@ -1,3 +1,7 @@
+---
+description: "Use when rendering lists or fixing slowness or animations in React Native: FlatList, re-renders."
+---
+
 # Lists and Performance Rule
 
 ## Hard Rules

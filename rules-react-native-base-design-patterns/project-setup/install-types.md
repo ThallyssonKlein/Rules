@@ -1,3 +1,7 @@
+---
+description: "Use when installing an npm package in a TypeScript project, or a module has missing type declarations."
+---
+
 # Install Types Rule
 
 Whenever installing a package that does not bundle its own TypeScript types, also install the corresponding `@types/` package as a dev dependency.

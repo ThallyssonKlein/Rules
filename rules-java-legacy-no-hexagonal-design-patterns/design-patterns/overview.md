@@ -1,3 +1,7 @@
+---
+description: "Use before choosing or applying a design pattern (Factory, Strategy, Observer...) or a refactor that needs one."
+---
+
 # Design Patterns Overview Rule
 
 Design patterns are tools, not goals. Apply one only to solve a concrete, present problem.

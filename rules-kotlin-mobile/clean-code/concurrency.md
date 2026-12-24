@@ -1,3 +1,7 @@
+---
+description: "Use when Kotlin code uses threads, async work, executors or shared mutable state."
+---
+
 # Concurrency Rule
 
 Use **Kotlin Coroutines and Flow** for all asynchronous work. Never manage raw threads, never block the main thread, and never leak a coroutine.

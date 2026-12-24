@@ -1,3 +1,7 @@
+---
+description: "Use when writing React hooks or using useState, useEffect, useMemo or useCallback."
+---
+
 # Hooks Rule
 
 ## Hard Rules
@@ -15,7 +19,7 @@
 7. **Do not store derived data in state.** Do not duplicate props into state.
 8. **Use `useSyncExternalStore` for external stores/browser state** (`matchMedia`, `online` status, custom stores) instead of `useState` + `useEffect`.
 9. **Keep context values small and memoized.** Split contexts by update frequency to avoid re-rendering the whole tree.
-10. **Fetching never lives in a bare `useEffect`.** Use the project's data-fetching layer (see `state-and-data.md`).
+10. **Fetching never lives in a bare `useEffect`.** Use the project's data-fetching layer (see the `rule-state-and-data` skill).
 
 ```tsx
 // ✅ Correct — derive, don't sync with effect

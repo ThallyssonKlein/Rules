@@ -1,3 +1,7 @@
+---
+description: "Use when writing React Native hooks or using useState, useEffect, useMemo or useCallback."
+---
+
 # Hooks Rule
 
 ## Hard Rules

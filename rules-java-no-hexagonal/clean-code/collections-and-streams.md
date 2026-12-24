@@ -1,3 +1,7 @@
+---
+description: "Use when Java code loops over or transforms collections: map, filter, find, any/all, grouping."
+---
+
 # Collections and Streams Rule
 
 Use the right collection or stream operation for each task. Never write a manual `for` loop when a declarative operation expresses the same intent more clearly.

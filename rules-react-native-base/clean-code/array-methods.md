@@ -1,3 +1,7 @@
+---
+description: "Use when React Native code loops over or transforms arrays: map, filter, find, some, every, reduce."
+---
+
 # Array Methods Rule
 
 Use the right array utility method for each operation. Never write a manual `for` loop when a declarative method expresses the same intent more clearly.

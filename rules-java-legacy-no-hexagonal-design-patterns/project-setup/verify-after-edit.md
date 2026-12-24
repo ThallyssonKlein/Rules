@@ -1,6 +1,6 @@
 ---
+description: "Use after editing legacy Java source or test files, before declaring the task done: checks that must pass."
 name: Verify After Edit Rule
-description: After modifying any Java source file, always recompile the affected module(s) and run the affected tests before finishing. Fix all failures before finishing.
 type: feedback
 ---
 
@@ -34,7 +34,7 @@ After **any** modification to a module's Java source, you must make sure the mod
    Read the error output, identify the root cause, fix the code or the test, then re-run until green. Never comment out a `@Test` method or delete an assertion to make a failure disappear.
 
 5. **If compilation fails — fix the compiler errors before finishing.**
-   Do not leave a module in a non-compiling state. Pay special attention to Java 8 compliance — a common failure mode is using a language feature newer than Java 8 (see `build-tool.md`).
+   Do not leave a module in a non-compiling state. Pay special attention to Java 8 compliance — a common failure mode is using a language feature newer than Java 8 (see the `rule-build-tool` skill).
 
 6. **No automatic formatter or static analyzer is configured in this stack.**
    There is no Spotless/Checkstyle/PMD/SpotBugs gate to run. Match the surrounding code's existing style by eye (tab indentation, brace placement, import ordering) rather than relying on a tool to normalize it. If the team later adds one of these tools to a module, follow it and update this rule.

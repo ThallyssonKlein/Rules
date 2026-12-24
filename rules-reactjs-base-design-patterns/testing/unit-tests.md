@@ -1,6 +1,6 @@
 ---
+description: "Use when writing, changing or fixing React unit tests."
 name: Unit Test Rule
-description: Test behavior through the user's eyes with React Testing Library; mock network and browser APIs; use builders for repeated shapes.
 type: feedback
 ---
 

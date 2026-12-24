@@ -1,3 +1,7 @@
+---
+description: "Use when React code handles tokens, user input, HTML injection, URLs, env vars or cookies."
+---
+
 # Security Rule
 
 ## Hard Rules
@@ -8,9 +12,9 @@
 4. **Frontend env vars are public.** Never put API secrets, private keys, or credentials in `VITE_*` / `NEXT_PUBLIC_*` / `REACT_APP_*` variables or in the bundle.
 5. **Send CSRF protection** (SameSite cookies + anti-CSRF token or custom header) on state-changing requests when using cookie auth.
 6. **Configure a Content Security Policy** and avoid inline scripts/styles that force `unsafe-inline`.
-7. **Validate and sanitize all external input at the boundary** (see `state-and-data.md`), including `postMessage` (check `event.origin`) and URL params.
+7. **Validate and sanitize all external input at the boundary** (see the `rule-state-and-data` skill), including `postMessage` (check `event.origin`) and URL params.
 8. **Keep dependencies audited:** run `npm audit` in CI, pin via `package-lock.json` (`npm ci`), and review new packages before adding them.
-9. **Do not log or track PII, tokens, or full request bodies** (see `logs-and-metrics.md`).
+9. **Do not log or track PII, tokens, or full request bodies** (see the `rule-logs-and-metrics` skill).
 10. **Authorization is enforced on the server.** Hiding a button or route is never access control.
 
 ```tsx

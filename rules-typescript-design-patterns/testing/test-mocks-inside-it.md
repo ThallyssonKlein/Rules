@@ -1,3 +1,7 @@
+---
+description: "Use when writing TypeScript tests with mocks: where to declare and configure them (inside it)."
+---
+
 # Mock Locality Rule
 
 All mock setup — values, return values, and subject instantiation — must live **inside the `it` block** where they are used. Never hoist mocks into `describe` scope, `beforeEach`, or `beforeAll`.

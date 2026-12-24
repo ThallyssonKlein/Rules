@@ -1,6 +1,6 @@
 ---
+description: "Use when creating or editing a Java implementation file: which logs and metrics it must emit."
 name: Logs and Metrics Rule
-description: Every implementation class in src/main/java (not interfaces, not records/models, not tests) must include structured logs and metrics.
 type: feedback
 ---
 
@@ -20,7 +20,7 @@ Applies to: `src/main/java/**/*.java` — except:
 
 ### Logs
 
-Use the project's configured logging facade. Declare the logger as a `private static final` field named `log` (Lombok `@Slf4j` is acceptable if the project already uses Lombok). The message prefix rule is defined in `log-class-prefix.md`.
+Use the project's configured logging facade. Declare the logger as a `private static final` field named `log` (Lombok `@Slf4j` is acceptable if the project already uses Lombok). The message prefix rule is defined in the `rule-log-class-prefix` skill.
 
 ```java
 private static final Logger log = LoggerFactory.getLogger(SettingService.class);

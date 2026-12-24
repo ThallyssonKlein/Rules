@@ -1,3 +1,7 @@
+---
+description: "Use when React Native code touches iOS/Android differences, native modules, permissions, storage or config."
+---
+
 # Platform and Native Modules Rule
 
 ## Hard Rules

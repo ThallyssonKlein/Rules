@@ -1,3 +1,7 @@
+---
+description: "Use when legacy Java code loops over or transforms collections: map, filter, find, any/all, grouping."
+---
+
 # Collections and Streams Rule
 
 Use the right collection or stream operation for each task. Never write a manual `for` loop when a declarative operation expresses the same intent more clearly. This project targets **Java 8**, so only Java 8 Stream/Collection APIs are available — see the "Java 8 ceiling" note at the end before copying any snippet.
@@ -167,7 +171,7 @@ Use the right collection or stream operation for each task. Never write a manual
 - `Stream.toList()` → use `.collect(Collectors.toList())`.
 - `List.of(...)`, `Set.of(...)`, `Map.of(...)` → use `Collections.unmodifiableList/Set/Map(...)` wrapping a populated collection, or `Arrays.asList(...)` for small fixed literals.
 - `var` → always declare the explicit type.
-- Record-based value types → see `objects-and-data-structures.md`.
+- Record-based value types → see the `rule-objects-and-data-structures` skill.
 
 ## Why
 

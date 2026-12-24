@@ -1,3 +1,7 @@
+---
+description: "Use when legacy Java code uses threads, async work, executors or shared mutable state."
+---
+
 # Concurrency Rule
 
 This is a Java EE / EJB application: the container, not your code, owns thread management. Use asynchronous messaging and the `java.util.concurrent` toolbox available on Java 8 — never manage raw threads inside a managed component, and never block without a bound.

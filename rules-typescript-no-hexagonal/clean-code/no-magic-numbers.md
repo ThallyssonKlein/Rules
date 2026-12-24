@@ -1,3 +1,7 @@
+---
+description: "Use when TypeScript code has numeric or string literals, constants, status codes or enums."
+---
+
 # No Magic Numbers Rule
 
 Every numeric (or string) literal that carries domain meaning must be extracted to a named constant. A bare number in the middle of logic is a magic number — it silently encodes intent that the reader cannot recover without context.

@@ -1,3 +1,7 @@
+---
+description: "Use when writing or refactoring Java functions or methods: size, parameters, flags, side effects."
+---
+
 # Functions Rule
 
 Methods must be small, single-purpose, and predictable.

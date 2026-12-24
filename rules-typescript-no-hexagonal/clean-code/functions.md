@@ -1,3 +1,7 @@
+---
+description: "Use when writing or refactoring TypeScript functions or methods: size, parameters, flags, side effects."
+---
+
 # Functions Rule
 
 Functions must be small, single-purpose, and predictable.

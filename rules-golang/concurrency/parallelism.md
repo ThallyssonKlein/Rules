@@ -1,3 +1,7 @@
+---
+description: "Use when Go code makes several independent calls or heavy work: goroutines, errgroup, bounded concurrency, context."
+---
+
 # Parallelism Rule
 
 Whenever the work allows it, run independent operations in parallel. Sequential code is the exception and needs a reason (data dependency, ordering requirement, or a rate limit).

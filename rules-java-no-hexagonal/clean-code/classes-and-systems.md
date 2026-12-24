@@ -1,3 +1,7 @@
+---
+description: "Use when creating or restructuring Java classes or modules: single responsibility, cohesion, dependencies."
+---
+
 # Classes and Systems Rule
 
 A class must have one reason to change. A system is healthy when each of its classes is cohesive, minimal, and expressive.

@@ -1,3 +1,7 @@
+---
+description: "Use when writing identifiers, messages, comments or test names in legacy Java code: which human language to use."
+---
+
 # Language Rule
 
 All Java source in this workspace must be in **English** — no exceptions.

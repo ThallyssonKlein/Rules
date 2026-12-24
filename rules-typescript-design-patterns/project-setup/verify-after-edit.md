@@ -1,6 +1,6 @@
 ---
+description: "Use after editing TypeScript source or test files, before declaring the task done: checks that must pass."
 name: Verify After Edit Rule
-description: After modifying any file under src/ or tests/, always run lint, the affected tests, and the build — fix all failures before finishing.
 type: feedback
 ---
 

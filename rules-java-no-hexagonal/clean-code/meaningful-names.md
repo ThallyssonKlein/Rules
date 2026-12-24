@@ -1,3 +1,7 @@
+---
+description: "Use when naming or renaming Java classes, functions, variables or files."
+---
+
 # Meaningful Names Rule
 
 Every identifier — variable, method, class, record, interface — must reveal its purpose without requiring a comment.

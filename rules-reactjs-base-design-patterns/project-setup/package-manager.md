@@ -1,3 +1,7 @@
+---
+description: "Use before running any install, add, remove or script command in a React project."
+---
+
 # Package Manager Rule
 
 Always use **npm** as the package manager. Never use `yarn`, `pnpm`, `bun`, or any other alternative. (One-off CLIs such as `npx create-vite` are still invoked through `npx`.)

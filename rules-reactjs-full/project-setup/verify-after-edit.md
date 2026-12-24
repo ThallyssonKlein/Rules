@@ -1,6 +1,6 @@
 ---
+description: "Use after editing React source or test files, before declaring the task done: checks that must pass."
 name: Verify After Edit Rule
-description: After modifying any file under src/ or tests, run lint, type-check, and the affected tests — fix all failures before finishing.
 type: feedback
 ---
 

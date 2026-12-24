@@ -1,3 +1,7 @@
+---
+description: "Use when naming or renaming Kotlin classes, functions, variables or files."
+---
+
 # Meaningful Names Rule
 
 Every identifier — variable, function, class, object, interface — must reveal its purpose without requiring a comment.

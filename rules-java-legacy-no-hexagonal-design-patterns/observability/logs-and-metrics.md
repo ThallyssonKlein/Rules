@@ -1,12 +1,12 @@
 ---
+description: "Use when creating or editing a legacy Java implementation class: which logs it must emit."
 name: Logs Rule
-description: Every implementation class (not interfaces, not Bean/DTO types, not tests) must include structured, meaningful logs at its boundary points.
 type: feedback
 ---
 
 # Logs Rule
 
-When writing or editing any implementation class (request handlers, EJB beans, `Service`/`Dao`/`Processor` classes), **always include logs at meaningful points** — entry of a significant operation, a recoverable failure, and any thrown exception at the boundary where it's finally handled (see `error-handling.md` rule 7).
+When writing or editing any implementation class (request handlers, EJB beans, `Service`/`Dao`/`Processor` classes), **always include logs at meaningful points** — entry of a significant operation, a recoverable failure, and any thrown exception at the boundary where it's finally handled (see rule 7 of the `rule-error-handling` skill).
 
 ## Scope
 
@@ -18,7 +18,7 @@ Applies to: request handlers, EJB session/message-driven beans, `Service`, `Dao`
 
 ## Required Pattern
 
-Use whichever logging facade the module already depends on — do not add a new logging library to a module that doesn't already have one. The message prefix rule is defined in `log-class-prefix.md`.
+Use whichever logging facade the module already depends on — do not add a new logging library to a module that doesn't already have one. The message prefix rule is defined in the `rule-log-class-prefix` skill.
 
 ```java
 // Module already on SLF4J

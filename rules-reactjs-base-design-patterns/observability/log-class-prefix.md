@@ -1,3 +1,7 @@
+---
+description: "Use when writing or editing any log call in React code: message prefix, level, error argument."
+---
+
 # Log Prefix Rule
 
 Every log statement must be prefixed with `[Name]` — the exact name of the component, hook, or module where the log is written.

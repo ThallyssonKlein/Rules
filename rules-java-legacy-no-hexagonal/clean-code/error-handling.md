@@ -1,3 +1,7 @@
+---
+description: "Use when legacy Java code throws, catches, returns failures or calls something that can fail."
+---
+
 # Error Handling Rule
 
 Errors are part of the domain. Handle them explicitly, with context, and without hiding failures behind null or error codes.

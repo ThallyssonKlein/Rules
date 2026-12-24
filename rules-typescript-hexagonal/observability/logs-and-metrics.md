@@ -1,6 +1,6 @@
 ---
+description: "Use when creating or editing a TypeScript implementation file: which logs and metrics it must emit."
 name: Logs and Metrics Rule
-description: Every src/ implementation file (not ports, not domain models, not tests) must include structured logs and metrics.
 type: feedback
 ---
 
@@ -19,7 +19,7 @@ Applies to: `src/**/*.ts` — except:
 
 ### Logs
 
-Use the project's configured logging library through a shared logger instance — never `console.log`. Use the appropriate level (`info`, `warn`, `error`) and pass the error object as an extra argument on `error`. The message prefix rule is defined in `log-class-prefix.md`.
+Use the project's configured logging library through a shared logger instance — never `console.log`. Use the appropriate level (`info`, `warn`, `error`) and pass the error object as an extra argument on `error`. The message prefix rule is defined in the `rule-log-class-prefix` skill.
 
 ```typescript
 logger.info('[ClassName] descriptive message');

@@ -1,3 +1,7 @@
+---
+description: "Use when declaring a TypeScript type derived from another: Partial, Pick, Omit, Readonly, Record."
+---
+
 # Utility Types Rule
 
 Use TypeScript built-in utility types when they accurately express the transformation. Never manually redeclare a type that a utility type already produces.

@@ -1,3 +1,7 @@
+---
+description: "Use when creating a Java file or arranging code in it: declaration order, vertical spacing, layout."
+---
+
 # Formatting Rule
 
 Code must be readable top-to-bottom. Structure and placement are part of the design.

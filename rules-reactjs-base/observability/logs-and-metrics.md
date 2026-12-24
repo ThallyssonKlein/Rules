@@ -1,6 +1,6 @@
 ---
+description: "Use when a React file does user actions or external calls: logger, analytics events, error reporting."
 name: Logs and Analytics Rule
-description: Implementation files must use the shared logger; user-facing flows and external calls emit analytics events and error reporting.
 type: feedback
 ---
 
@@ -14,7 +14,7 @@ Applies to `src/**/*.ts(x)` except type-only files, pure presentational componen
 
 ### Logs
 
-Use the project's configured logger through a shared instance — never `console.*`. Use the right level (`info`, `warn`, `error`). The prefix rule is in `log-class-prefix.md`.
+Use the project's configured logger through a shared instance — never `console.*`. Use the right level (`info`, `warn`, `error`). The prefix rule is in the `rule-log-class-prefix` skill.
 
 ```typescript
 logger.info('[useCheckout] checkout submitted');

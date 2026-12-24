@@ -1,3 +1,7 @@
+---
+description: "Use when writing identifiers, messages, comments or test names in React Native code: which human language to use."
+---
+
 # Language Rule
 
 All code written under `src/` and `__tests__/` must be in **English** — no exceptions.

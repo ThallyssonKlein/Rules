@@ -1,3 +1,7 @@
+---
+description: "Use when React Native code throws, catches, returns failures or calls something that can fail."
+---
+
 # Error Handling Rule
 
 Handle errors explicitly, with context, and without hiding failures behind null or silent catches.

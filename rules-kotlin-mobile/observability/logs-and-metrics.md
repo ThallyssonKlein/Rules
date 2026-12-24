@@ -1,6 +1,6 @@
 ---
+description: "Use when creating or editing a Kotlin implementation file: which logs and metrics it must emit."
 name: Logs and Metrics Rule
-description: Every implementation class in src/main (ViewModels, use cases, repositories, clients — not interfaces, models, composables, or tests) must include structured logs and metrics.
 type: feedback
 ---
 
@@ -21,7 +21,7 @@ Applies to: `src/main/**/*.kt` — except:
 
 ### Logs
 
-Use Timber (or the project's configured logging facade) through direct calls. The message prefix rule is defined in `log-class-prefix.md`.
+Use Timber (or the project's configured logging facade) through direct calls. The message prefix rule is defined in the `rule-log-class-prefix` skill.
 
 ```kotlin
 Timber.i("[SettingRepository] descriptive message")
@@ -54,7 +54,7 @@ class SettingRepository(
 }
 ```
 
-Use a timer for latency of network calls and expensive local work (`metrics.time(...)`), and record non-fatal exceptions to the crash reporter at the boundary (see `error-handling.md`).
+Use a timer for latency of network calls and expensive local work (`metrics.time(...)`), and record non-fatal exceptions to the crash reporter at the boundary (see the `rule-error-handling` skill).
 
 > The snippets above are illustrative. Use whichever logging and metrics libraries the project already adopts.
 

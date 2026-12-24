@@ -1,3 +1,7 @@
+---
+description: "Use when styling React Native screens or components: StyleSheet, theme, dark mode, safe areas."
+---
+
 # Styling Rule
 
 ## Hard Rules
@@ -12,7 +16,7 @@
    // ❌ Wrong
    <View style={{ padding: 16, backgroundColor: '#fff', borderRadius: 8 }} />
    ```
-3. **All colors, spacing, radii, and typography come from the theme.** No hex colors or raw pixel numbers in components (see `no-magic-numbers.md`).
+3. **All colors, spacing, radii, and typography come from the theme.** No hex colors or raw pixel numbers in components (see the `rule-no-magic-numbers` skill).
 4. **Support light and dark mode** through theme colors by semantic role (`surface`, `textPrimary`) — never by hard-coded color names (`white`, `gray200`) in components.
 5. **Respect safe areas** with the safe-area library's hooks/components on screens. Never hard-code status-bar or notch heights.
 6. **Layout with flexbox; avoid fixed widths/heights.** Use `flex`, `gap`, and percentages so layouts adapt to different screen sizes, orientations, and font scaling.

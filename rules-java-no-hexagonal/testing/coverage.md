@@ -1,6 +1,6 @@
 ---
+description: "Use when adding or changing Java implementation code: required test coverage and how to check it."
 name: Coverage Rule
-description: Implementation classes in src/main/java must have >= 80% test coverage across instructions, branches, methods, and lines (JaCoCo).
 type: feedback
 ---
 

@@ -1,3 +1,7 @@
+---
+description: "Use when Go code calls an external API: rate limiting, 429 and Retry-After handling, bounded retries."
+---
+
 # API Rate Limits Rule
 
 Parallelism must never push a client past the limits of the APIs it calls. Every outbound call to an external API must respect its documented rate limit.

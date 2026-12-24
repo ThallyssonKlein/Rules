@@ -1,6 +1,6 @@
 ---
+description: "Use when writing, changing or fixing legacy Java unit tests."
 name: Unit Test Rule
-description: Isolate the subject under test; mock all dependencies; use builder methods for repeated mock shapes. JUnit 4 + Mockito 1.x — no JUnit 5, no AssertJ, no Spring Test.
 type: feedback
 ---
 
@@ -20,7 +20,7 @@ Tests must be **Fast**, **Independent**, **Repeatable** (in any environment), **
 
 When writing unit tests, **isolate the subject under test completely**. Every external dependency must be mocked — no real database connections, no real JMS, no real EJB/JNDI lookups, no real HTTP calls.
 
-Stack: **JUnit 4** (`org.junit.Test`, `org.junit.Assert.*`) + **Mockito 1.x** (`org.mockito.Mockito`, imported as `org.mockito.runners.MockitoJUnitRunner` if ever referenced — see `test-mocks-inside-test.md` for why not to use it for field injection). No AssertJ, no JUnit 5 (`org.junit.jupiter.*`), no `@ParameterizedTest`, no Spring Test (`@SpringBootTest`, `@ContextConfiguration`), no `assertThrows` (added in JUnit 4.13 — this workspace is on JUnit 4.10). Tests are named `<ClassName>Test`.
+Stack: **JUnit 4** (`org.junit.Test`, `org.junit.Assert.*`) + **Mockito 1.x** (`org.mockito.Mockito`, imported as `org.mockito.runners.MockitoJUnitRunner` if ever referenced — see the `rule-test-mocks-inside-test` skill for why not to use it for field injection). No AssertJ, no JUnit 5 (`org.junit.jupiter.*`), no `@ParameterizedTest`, no Spring Test (`@SpringBootTest`, `@ContextConfiguration`), no `assertThrows` (added in JUnit 4.13 — this workspace is on JUnit 4.10). Tests are named `<ClassName>Test`.
 
 ## Hard Rules
 
@@ -45,7 +45,7 @@ Stack: **JUnit 4** (`org.junit.Test`, `org.junit.Assert.*`) + **Mockito 1.x** (`
    Verify behavior with `verify(mockDao).findAll()` — not by querying a database or inspecting external state.
 
 6. **Never assert on log calls.**
-   Logging is an observability side effect, not behavior — this holds regardless of which logging facade a module uses (see `log-class-prefix.md`). Do not mock the logger, do not use log-capturing appenders, and do not write `verify(logger).info(...)`.
+   Logging is an observability side effect, not behavior — this holds regardless of which logging facade a module uses (see the `rule-log-class-prefix` skill). Do not mock the logger, do not use log-capturing appenders, and do not write `verify(logger).info(...)`.
 
    ```java
    // ✅ Correct — assert on observable output, not on logging
@@ -72,7 +72,7 @@ Stack: **JUnit 4** (`org.junit.Test`, `org.junit.Assert.*`) + **Mockito 1.x** (`
    ```
 
 7. **Use mock builder methods when the same mock shape appears in more than one test.**
-   Define a private static builder method that returns a fresh mock on every call. Call it inside each test method — never store the result in a field (see `test-mocks-inside-test.md`).
+   Define a private static builder method that returns a fresh mock on every call. Call it inside each test method — never store the result in a field (see the `rule-test-mocks-inside-test` skill).
 
 8. **Test names describe behavior: `should<Outcome>When<Condition>`.**
    JUnit 4 has no `@ParameterizedTest`/`@DisplayName` from JUnit 5. For input variations, either write one `@Test` method per case with a descriptive name, or use `@RunWith(Parameterized.class)` on a dedicated test class when the same assertions genuinely repeat across many inputs — don't reach for `Parameterized` for just two or three cases.

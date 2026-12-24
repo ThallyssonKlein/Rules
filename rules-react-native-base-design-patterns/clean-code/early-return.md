@@ -1,3 +1,7 @@
+---
+description: "Use when writing React Native conditionals: guard clauses, nested if/else, flattening the happy path."
+---
+
 # Early Return Rule
 
 Exit a function as soon as preconditions fail. Never wrap the happy path in a conditional block.

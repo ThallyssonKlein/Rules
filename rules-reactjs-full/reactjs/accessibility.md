@@ -1,3 +1,7 @@
+---
+description: "Use when building or changing React UI: semantic HTML, ARIA, keyboard, focus, contrast."
+---
+
 # Accessibility Rule
 
 ## Hard Rules

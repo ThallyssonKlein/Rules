@@ -1,3 +1,7 @@
+---
+description: "Use when writing identifiers, messages, comments or test names in TypeScript code: which human language to use."
+---
+
 # Language Rule
 
 All code written under `src/` and `tests/` must be in **English** — no exceptions.

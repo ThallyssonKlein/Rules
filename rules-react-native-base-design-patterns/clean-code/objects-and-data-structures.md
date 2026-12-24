@@ -1,3 +1,7 @@
+---
+description: "Use when designing React Native data models, DTOs or objects with behavior, or chaining through them."
+---
+
 # Data and Behavior Rule
 
 Keep data shapes and behavior separate. Never mix the two roles in the same type.

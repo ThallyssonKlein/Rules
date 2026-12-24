@@ -1,3 +1,7 @@
+---
+description: "Use when writing or editing any log call in TypeScript code: message prefix, level, error argument."
+---
+
 # Log Class Prefix Rule
 
 Every log statement must be prefixed with `[ClassName]` — the exact name of the class where the log is written.

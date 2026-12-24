@@ -1,6 +1,6 @@
 ---
+description: "Use when creating a TypeScript file or arranging code in it: declaration order, vertical spacing, layout."
 name: Formatting Rule
-description: Code formatting standards — newspaper metaphor, vertical distance, and variable proximity
 type: feedback
 ---
 

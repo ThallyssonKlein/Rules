@@ -1,3 +1,7 @@
+---
+description: "Use when building or changing React Native UI: screen readers, labels, touch targets, contrast."
+---
+
 # Accessibility Rule
 
 ## Hard Rules
@@ -8,7 +12,7 @@
 4. **Text contrast meets WCAG AA** (4.5:1 body, 3:1 large). Never convey meaning with color alone.
 5. **Support screen readers:** logical focus order, group related content with `accessible`, hide decorative elements (`accessibilityElementsHidden` / `importantForAccessibility="no-hide-descendants"`).
 6. **Announce dynamic changes** (errors, toasts, loading complete) with the accessibility announcement API or live regions.
-7. **Respect user settings:** font scaling (see `styling.md`), reduce-motion (skip or shorten animations), and bold text.
+7. **Respect user settings:** font scaling (see the `rule-styling` skill), reduce-motion (skip or shorten animations), and bold text.
 8. **Form inputs have labels, appropriate `keyboardType`, `textContentType`/`autoComplete`, and clear error text tied to the field.**
 9. **Prefer `getByRole`/`getByLabelText` in tests** — it verifies accessibility while testing.
 

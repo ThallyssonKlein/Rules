@@ -1,3 +1,7 @@
+---
+description: "Use when building or changing a React form: inputs, validation, submission."
+---
+
 # Forms Rule
 
 ## Hard Rules

@@ -1,3 +1,7 @@
+---
+description: "Use when TypeScript code is asynchronous: async/await, promises, callbacks, error handling in async flows."
+---
+
 # Async/Await Rule
 
 Always use `async/await` to handle promises. Never use raw `.then()` / `.catch()` chains or Node-style callbacks.

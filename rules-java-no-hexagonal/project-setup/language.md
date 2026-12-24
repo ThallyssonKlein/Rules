@@ -1,3 +1,7 @@
+---
+description: "Use when writing identifiers, messages, comments or test names in Java code: which human language to use."
+---
+
 # Language Rule
 
 All code written under `src/main/java` and `src/test/java` must be in **English** — no exceptions.

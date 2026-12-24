@@ -1,3 +1,7 @@
+---
+description: "Use when building the Java project, adding or upgrading a dependency, or editing build files."
+---
+
 # Build Tool Rule
 
 Always use **Maven through the Maven Wrapper (`./mvnw`)** as the build tool. Never use Gradle, Ant, or a globally installed `mvn`.

@@ -1,3 +1,7 @@
+---
+description: "Use when writing or refactoring React functions or methods: size, parameters, flags, side effects."
+---
+
 # Functions Rule
 
 Functions (and components) must be small, single-purpose, and predictable.

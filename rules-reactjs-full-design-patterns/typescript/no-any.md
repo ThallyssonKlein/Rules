@@ -1,3 +1,7 @@
+---
+description: "Use when typing TypeScript values, fixing type errors or tempted to write any or a type cast."
+---
+
 # No `any` Rule
 
 Never use `any` in TypeScript. Every value must have an explicit, accurate type.

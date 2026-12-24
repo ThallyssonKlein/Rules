@@ -1,3 +1,7 @@
+---
+description: "Use when managing React Native state or fetching remote data: cache, loading states, persistence."
+---
+
 # State and Data Fetching Rule
 
 ## Hard Rules

@@ -1,3 +1,7 @@
+---
+description: "Use when writing TypeScript import paths or changing tsconfig, bundler or Jest path aliases."
+---
+
 # TypeScript Path Aliases Rule
 
 Always use TypeScript path aliases for imports. Never use relative paths (`../`) to cross layer or directory boundaries.

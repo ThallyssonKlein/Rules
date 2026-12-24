@@ -1,6 +1,6 @@
 ---
+description: "Use when adding or changing React implementation code: required test coverage and how to check it."
 name: Coverage Rule
-description: Implementation files in src/ must have >= 80% test coverage across statements, branches, functions, and lines.
 type: feedback
 ---
 

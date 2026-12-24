@@ -1,8 +1,12 @@
+---
+description: "Use when a React app is slow or heavy: rendering, bundle size, long lists, images."
+---
+
 # Performance Rule
 
 ## Hard Rules
 
-1. **Measure before optimizing.** Use the React Profiler, browser performance panel, and Lighthouse/Web Vitals. Do not add `memo`/`useMemo`/`useCallback` without a measured or obvious reason (see `components.md`).
+1. **Measure before optimizing.** Use the React Profiler, browser performance panel, and Lighthouse/Web Vitals. Do not add `memo`/`useMemo`/`useCallback` without a measured or obvious reason (see the `rule-components` skill).
 2. **Code-split by route** with `React.lazy` + `Suspense` (or the framework's equivalent). Lazy-load heavy, below-the-fold, or rarely used components (charts, editors, maps).
 3. **Keep the initial bundle small.** Import named members from libraries that tree-shake; never import a whole library for one function. Review the bundle analyzer output when adding a dependency.
 4. **Virtualize long lists** (hundreds of rows or more) with a windowing library; paginate or infinite-scroll server data.

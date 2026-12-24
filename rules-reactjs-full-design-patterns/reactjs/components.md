@@ -1,3 +1,7 @@
+---
+description: "Use when creating or editing a React component: props, keys, conditional rendering."
+---
+
 # Components Rule
 
 ## Hard Rules
