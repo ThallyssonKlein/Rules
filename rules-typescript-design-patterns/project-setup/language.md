@@ -26,19 +26,12 @@ Applies to every file in the repository:
    // ✅ Correct
    logger.info('[SettingService] Setting not found');
    throw new Error('Invalid setting id');
-
-   // ❌ Wrong
-   logger.info('[SettingService] Configuração não encontrada');
-   throw new Error('Id de configuração inválido');
    ```
 
 3. **All comments must be English.**
    ```typescript
    // ✅ Correct
    // Validates that the tenant header is present before processing the request
-
-   // ❌ Wrong
-   // Valida que o header de tenant está presente antes de processar a requisição
    ```
 
 4. **All test descriptions must be English.**
@@ -46,11 +39,6 @@ Applies to every file in the repository:
    // ✅ Correct
    describe('SettingService', () => {
      it('should return all settings for the given tenant', async () => { ... });
-   });
-
-   // ❌ Wrong
-   describe('SettingService', () => {
-     it('deve retornar todas as configurações do tenant', async () => { ... });
    });
    ```
 

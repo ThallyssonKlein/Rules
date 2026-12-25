@@ -26,19 +26,12 @@ Applies to every module's source roots (`ejbModule/`, `src/`, `src.api/`, `src.c
    // ✅ Correct
    logger.info("[SettingDao] Setting not found for id: " + id);
    throw new IllegalArgumentException("Invalid setting id");
-
-   // ❌ Wrong
-   logger.info("[SettingDao] Configuração não encontrada para id: " + id);
-   throw new IllegalArgumentException("Id de configuração inválido");
    ```
 
 3. **All comments must be English.**
    ```java
    // ✅ Correct
    // Validates that the branch code is present before querying the database
-
-   // ❌ Wrong
-   // Valida que o código da filial está presente antes de consultar o banco
    ```
 
 4. **All test names must be English.**
@@ -47,12 +40,6 @@ Applies to every module's source roots (`ejbModule/`, `src/`, `src.api/`, `src.c
    public class SettingServiceTest {
        @Test
        public void shouldReturnAllSettingsForTheGivenBranch() { ... }
-   }
-
-   // ❌ Wrong
-   public class SettingServiceTest {
-       @Test
-       public void deveRetornarTodasAsConfiguracoesDaFilial() { ... }
    }
    ```
 

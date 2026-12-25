@@ -26,19 +26,12 @@ Applies to every file in the repository:
    // ✅ Correct
    log.info("[SettingService] Setting not found");
    throw new IllegalArgumentException("Invalid setting id");
-
-   // ❌ Wrong
-   log.info("[SettingService] Configuração não encontrada");
-   throw new IllegalArgumentException("Id de configuração inválido");
    ```
 
 3. **All comments must be English.**
    ```java
    // ✅ Correct
    // Validates that the tenant header is present before processing the request
-
-   // ❌ Wrong
-   // Valida que o header de tenant está presente antes de processar a requisição
    ```
 
 4. **All test names must be English.**
@@ -47,12 +40,6 @@ Applies to every file in the repository:
    class SettingServiceTest {
        @Test
        void shouldReturnAllSettingsForTheGivenTenant() { ... }
-   }
-
-   // ❌ Wrong
-   class SettingServiceTest {
-       @Test
-       void deveRetornarTodasAsConfiguracoesDoTenant() { ... }
    }
    ```
 

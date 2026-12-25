@@ -40,7 +40,7 @@ const resolveTarget = (file, skillsTarget, patternsTarget) =>
 const toSkill = (source, file) => {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n)+/);
   const description = match?.[1].match(/^description:[^\r\n]*/m)?.[0];
-  if (!description) throw new Error(`Rule sem description: ${file}`);
+  if (!description) throw new Error(`Rule without description: ${file}`);
   return `---\n${description}\nuser-invocable: false\n---\n\n${source.slice(match[0].length)}`;
 };
 
@@ -56,18 +56,18 @@ const parseArgs = (argv) => {
 };
 
 const usage = () => {
-  console.log(`Uso:
-  rules list                          Lista os pacotes disponíveis
-  rules install <pacote> [opções]     Instala as regras como skills no projeto atual
+  console.log(`Usage:
+  rules list                           List the available packages
+  rules install <package> [options]    Install the rules as skills in the current project
 
-Opções:
-  --dest <dir>            Diretório de destino das skills (padrão: ${DEFAULT_DEST})
-  --patterns-dest <dir>   Destino dos design patterns, lidos sob demanda (padrão: ${DEFAULT_PATTERNS_DEST})
-  --force                 Sobrescreve arquivos existentes`);
+Options:
+  --dest <dir>            Destination directory for the skills (default: ${DEFAULT_DEST})
+  --patterns-dest <dir>   Destination for the design patterns, read on demand (default: ${DEFAULT_PATTERNS_DEST})
+  --force                 Overwrite existing files`);
 };
 
 const list = () => {
-  console.log('Pacotes disponíveis:');
+  console.log('Available packages:');
   listPacks().forEach((name) => console.log(`  ${name.slice(PREFIX.length)}`));
 };
 
@@ -75,8 +75,8 @@ const list = () => {
 const warnLegacyRules = (files) => {
   const leftovers = files.map((file) => join(LEGACY_DEST, file)).filter((path) => existsSync(path));
   if (!leftovers.length) return;
-  console.warn(`\nAtenção: estes arquivos de uma instalação anterior continuam sendo carregados em toda sessão.`);
-  console.warn(`Apague-os para que as regras carreguem só por descrição:`);
+  console.warn(`\nWarning: these files from a previous install are still loaded in every session.`);
+  console.warn(`Delete them so the rules load only by description:`);
   leftovers.forEach((path) => console.warn(`  ${path}`));
 };
 
@@ -88,7 +88,7 @@ const install = ({ positional, dest, patternsDest, force }) => {
   }
   const pack = input.startsWith(PREFIX) ? input : `${PREFIX}${input}`;
   if (!listPacks().includes(pack)) {
-    console.error(`Pacote "${input}" não encontrado.\n`);
+    console.error(`Package "${input}" not found.\n`);
     list();
     process.exit(1);
   }
@@ -111,8 +111,8 @@ const install = ({ positional, dest, patternsDest, force }) => {
     copied++;
   }
 
-  console.log(`${copied} arquivo(s) instalado(s) em ${dest} (design patterns em ${patternsDest})`);
-  if (skipped) console.log(`${skipped} já existia(m) e foi(ram) ignorado(s). Use --force para sobrescrever.`);
+  console.log(`${copied} file(s) installed in ${dest} (design patterns in ${patternsDest})`);
+  if (skipped) console.log(`${skipped} already existed and were skipped. Use --force to overwrite.`);
   warnLegacyRules(listFiles(source));
 };
 

@@ -2,7 +2,7 @@
   "name": "@thallyssonklein/rules",
   "version": "0.9.0",
   "type": "module",
-  "description": "Instala regras de código (Java, Kotlin mobile, Go, TypeScript, React, React Native) em projetos para uso com o Claude Code",
+  "description": "Installs coding rules (Java, Kotlin mobile, Go, TypeScript, React, React Native) into projects for use with Claude Code",
   "bin": {
     "rules": "bin/install.js"
   },

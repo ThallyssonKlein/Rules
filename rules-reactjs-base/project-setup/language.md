@@ -26,19 +26,12 @@ Applies to every file in the repository:
    // ✅ Correct
    logger.info('[SettingsPage] Setting not found');
    throw new Error('Invalid setting id');
-
-   // ❌ Wrong
-   logger.info('[SettingsPage] Configuração não encontrada');
-   throw new Error('Id de configuração inválido');
    ```
 
 3. **All comments must be English.**
    ```typescript
    // ✅ Correct
    // Validates that the auth token is present before sending the request
-
-   // ❌ Wrong
-   // Valida que o token de autenticação está presente antes de enviar a requisição
    ```
 
 4. **All test descriptions must be English.**
@@ -46,11 +39,6 @@ Applies to every file in the repository:
    // ✅ Correct
    describe('SettingsPage', () => {
      it('should return all settings for the given user', async () => { ... });
-   });
-
-   // ❌ Wrong
-   describe('SettingsPage', () => {
-     it('deve retornar todas as configurações do usuário', async () => { ... });
    });
    ```
 

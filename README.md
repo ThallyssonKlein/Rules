@@ -1,32 +1,32 @@
 # Rules
 
-Regras de código (Java, Kotlin mobile, Go, TypeScript, React e React Native) para usar com o [Claude Code](https://claude.com/claude-code). Um CLI instala o pacote escolhido no seu projeto como [skills](https://code.claude.com/docs/en/skills), que o Claude Code carrega pela descrição, só quando precisa.
+Coding rules (Java, Kotlin mobile, Go, TypeScript, React and React Native) for use with [Claude Code](https://claude.com/claude-code). A CLI installs the package you choose into your project as [skills](https://code.claude.com/docs/en/skills), which Claude Code loads by description, only when needed.
 
-## Requisitos
+## Requirements
 
 - Node.js >= 18
 
-## Instalação das rules
+## Installing the rules
 
-Na raiz do projeto onde você quer usar as regras, rode:
+At the root of the project where you want to use the rules, run:
 
 ```bash
-npx @thallyssonklein/rules install <pacote>
+npx @thallyssonklein/rules install <package>
 ```
 
-Exemplo:
+Example:
 
 ```bash
 npx @thallyssonklein/rules install typescript-hexagonal
 ```
 
-Para ver os pacotes disponíveis:
+To see the available packages:
 
 ```bash
 npx @thallyssonklein/rules list
 ```
 
-Se preferir, instale o CLI globalmente e use o comando `rules`:
+If you prefer, install the CLI globally and use the `rules` command:
 
 ```bash
 npm install -g @thallyssonklein/rules
@@ -35,80 +35,80 @@ rules list
 rules install typescript-hexagonal
 ```
 
-O prefixo `rules-` do nome do pacote é opcional (`typescript-hexagonal` e `rules-typescript-hexagonal` funcionam igual).
+The `rules-` prefix in the package name is optional (`typescript-hexagonal` and `rules-typescript-hexagonal` work the same).
 
-## O que acontece na instalação
+## What happens during installation
 
-| Conteúdo | Destino padrão |
+| Content | Default destination |
 | --- | --- |
-| Cada regra do pacote | `.claude/skills/rule-<nome>/SKILL.md` |
+| Each rule in the package | `.claude/skills/rule-<name>/SKILL.md` |
 | `design-patterns/overview.md` | `.claude/skills/rule-design-patterns/SKILL.md` |
-| Demais design patterns | `.claude/patterns/` |
+| Other design patterns | `.claude/patterns/` |
 
-No início da sessão, só o nome e a descrição de cada skill entram no contexto. O texto da regra é carregado quando o Claude julga que a descrição bate com a tarefa. Os arquivos de patterns são lidos apenas quando a skill de design patterns manda.
+At the start of a session, only the name and description of each skill enter the context. The text of a rule is loaded when Claude judges that its description matches the task. The pattern files are read only when the design patterns skill says so.
 
-Como a escolha é do Claude, uma regra pode não ser carregada quando deveria. Se alguma precisar valer sempre (a de verificação após editar, por exemplo), cite-a no `CLAUDE.md` do projeto.
+Since the choice is Claude's, a rule may not be loaded when it should be. If one must always apply (the verify-after-edit one, for example), mention it in the project's `CLAUDE.md`.
 
-As descrições de todas as skills dividem um espaço limitado do contexto. Se você tiver muitas skills instaladas, o Claude Code pode omitir algumas descrições; nesse caso, aumente `skillListingBudgetFraction` no `settings.json` (por exemplo, `0.02`).
+The descriptions of all skills share a limited space in the context. If you have many skills installed, Claude Code may omit some descriptions; in that case, increase `skillListingBudgetFraction` in `settings.json` (for example, `0.02`).
 
-Arquivos que já existem no destino **não são sobrescritos**, a menos que você use `--force`.
+Files that already exist at the destination **are not overwritten**, unless you use `--force`.
 
-### Vindo da versão 0.8.0 ou anterior
+### Coming from version 0.8.0 or earlier
 
-Essas versões copiavam as regras para `.claude/rules/`, que é carregada inteira em toda sessão. Depois de instalar de novo, apague de lá os arquivos que o instalador listar.
+Those versions copied the rules to `.claude/rules/`, which is loaded in full in every session. After installing again, delete from there the files the installer lists.
 
-## Opções
+## Options
 
-| Opção | Descrição | Padrão |
+| Option | Description | Default |
 | --- | --- | --- |
-| `--dest <dir>` | Diretório de destino das skills | `.claude/skills` |
-| `--patterns-dest <dir>` | Diretório de destino dos design patterns | `.claude/patterns` |
-| `--force` | Sobrescreve arquivos existentes | desligado |
+| `--dest <dir>` | Destination directory for the skills | `.claude/skills` |
+| `--patterns-dest <dir>` | Destination directory for the design patterns | `.claude/patterns` |
+| `--force` | Overwrite existing files | off |
 
-Exemplo com opções:
+Example with options:
 
 ```bash
 npx @thallyssonklein/rules install react-native-full --force
 ```
 
-A skill de design patterns aponta para `.claude/patterns/`. Se mudar `--patterns-dest`, ajuste o caminho nela.
+The design patterns skill points to `.claude/patterns/`. If you change `--patterns-dest`, adjust the path in it.
 
-## Pacotes disponíveis
+## Available packages
 
-| Pacote | Descrição |
+| Package | Description |
 | --- | --- |
 | `golang` | Go |
-| `java-no-hexagonal` | Java sem arquitetura hexagonal |
-| `java-legacy-no-hexagonal` | Java legado sem arquitetura hexagonal |
-| `java-legacy-no-hexagonal-design-patterns` | Java legado sem hexagonal, com design patterns |
+| `java-no-hexagonal` | Java without hexagonal architecture |
+| `java-legacy-no-hexagonal` | Legacy Java without hexagonal architecture |
+| `java-legacy-no-hexagonal-design-patterns` | Legacy Java without hexagonal, with design patterns |
 | `kotlin-mobile` | Kotlin mobile |
-| `kotlin-mobile-design-patterns` | Kotlin mobile com design patterns |
-| `typescript-hexagonal` | TypeScript com arquitetura hexagonal |
-| `typescript-no-hexagonal` | TypeScript sem arquitetura hexagonal |
-| `typescript-design-patterns` | TypeScript com design patterns |
+| `kotlin-mobile-design-patterns` | Kotlin mobile with design patterns |
+| `typescript-hexagonal` | TypeScript with hexagonal architecture |
+| `typescript-no-hexagonal` | TypeScript without hexagonal architecture |
+| `typescript-design-patterns` | TypeScript with design patterns |
 | `reactjs-base` | React (base) |
-| `reactjs-base-design-patterns` | React (base) com design patterns |
-| `reactjs-full` | React (completo) |
-| `reactjs-full-design-patterns` | React (completo) com design patterns |
+| `reactjs-base-design-patterns` | React (base) with design patterns |
+| `reactjs-full` | React (full) |
+| `reactjs-full-design-patterns` | React (full) with design patterns |
 | `react-native-base` | React Native (base) |
-| `react-native-base-design-patterns` | React Native (base) com design patterns |
-| `react-native-full` | React Native (completo) |
-| `react-native-full-design-patterns` | React Native (completo) com design patterns |
+| `react-native-base-design-patterns` | React Native (base) with design patterns |
+| `react-native-full` | React Native (full) |
+| `react-native-full-design-patterns` | React Native (full) with design patterns |
 
-A lista sempre atualizada está em `rules list`.
+The always up-to-date list is in `rules list`.
 
-## Instalação a partir do clone
+## Installing from a clone
 
-Para instalar sem o npm, rode o instalador de dentro do seu projeto:
+To install without npm, run the installer from inside your project:
 
 ```bash
 git clone https://github.com/thallyssonklein/Rules.git
-cd meu-projeto
+cd my-project
 node ../Rules/bin/install.js install golang
 ```
 
-Copiar a pasta de um pacote direto para `.claude/` não gera as skills.
+Copying a package folder straight into `.claude/` does not generate the skills.
 
-## Licença
+## License
 
 [MIT](LICENSE)

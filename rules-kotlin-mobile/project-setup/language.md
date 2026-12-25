@@ -28,9 +28,6 @@ User-facing text does **not** belong in code at all: it lives in `res/values/str
    // ✅ Correct
    Timber.i("[SettingRepository] setting not found")
    throw IllegalArgumentException("Invalid setting id")
-
-   // ❌ Wrong
-   Timber.i("[SettingRepository] Configuração não encontrada")
    ```
 
 3. **All comments must be English.**
@@ -40,10 +37,6 @@ User-facing text does **not** belong in code at all: it lives in `res/values/str
    // ✅ Correct
    @Test
    fun `should return all settings for the given user`() { ... }
-
-   // ❌ Wrong
-   @Test
-   fun `deve retornar todas as configuracoes do usuario`() { ... }
    ```
 
 5. **Never hardcode user-facing strings in code or Compose.**
